@@ -1,0 +1,368 @@
+/* ---------- Colors ---------- */
+:root {
+  --night: #1c1530;
+  --deep: #2a1f45;
+  --gold: #d6a948;
+  --light-gold: #f1d58f;
+  --parchment: #f6ecd6;
+  --ink: #3a2a1a;
+  --maroon: #7a2633;
+}
+
+/* ---------- Page ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 19px;
+  line-height: 1.7;
+  color: var(--ink);
+  background-color: var(--night);
+  background-image: radial-gradient(circle at top, var(--deep), var(--night) 70%);
+  background-attachment: fixed;
+}
+
+/* ---------- Sticky nav bar ---------- */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  text-align: center;
+  padding: 14px 10px;
+  background-color: rgba(20, 14, 36, 0.95);
+  border-bottom: 2px solid var(--gold);
+}
+
+nav a {
+  font-family: "Cinzel", serif;
+  color: var(--light-gold);
+  text-decoration: none;
+  letter-spacing: 2px;
+  font-size: 0.8em;
+  margin: 4px 14px;
+  display: inline-block;
+}
+
+nav a:hover {
+  color: #ffffff;
+}
+
+/* Underline the tab you are on */
+body:has(#home:target) a[href="#home"],
+body:has(#traditions:target) a[href="#traditions"],
+body:has(#modern:target) a[href="#modern"],
+body:has(#resolution:target) a[href="#resolution"],
+body:has(#methods:target) a[href="#methods"],
+body:has(#sources:target) a[href="#sources"],
+body:not(:has(section:target)) a[href="#home"] {
+  color: #ffffff;
+  border-bottom: 1px solid var(--gold);
+}
+
+/* ---------- Title banner ---------- */
+header {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 80px 20px 70px;
+  color: var(--light-gold);
+}
+
+/* Spinning mandala behind the title */
+.mandala {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 560px;
+  height: 560px;
+  margin: -280px 0 0 -280px;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(rgba(214, 169, 72, 0.13) 0deg 5deg, transparent 5deg 15deg),
+    repeating-radial-gradient(circle, transparent 0 38px, rgba(214, 169, 72, 0.18) 38px 40px);
+  -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 70%);
+          mask-image: radial-gradient(circle, #000 35%, transparent 70%);
+  animation: spin 90s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+header p,
+header h1 {
+  position: relative;  /* keeps text above the mandala */
+}
+
+.symbols {
+  font-size: 1.4em;
+  color: var(--gold);
+  margin: 0;
+}
+
+h1 {
+  font-family: "Cinzel", serif;
+  font-size: 3.2em;
+  line-height: 1.15;
+  margin: 15px 0;
+  color: var(--light-gold);
+  text-shadow: 0 0 25px rgba(214, 169, 72, 0.5);
+}
+
+.subtitle {
+  font-style: italic;
+  font-size: 1.3em;
+  margin: 0;
+}
+
+.author {
+  font-family: "Cinzel", serif;
+  font-size: 0.8em;
+  letter-spacing: 2px;
+  opacity: 0.7;
+}
+
+/* ---------- Sections (parchment panels) ---------- */
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 16px 50px;
+}
+
+/* Only show the clicked section */
+section {
+  display: none;
+  scroll-margin-top: 90px;
+  background-color: var(--parchment);
+  padding: 45px 50px;
+  border: 2px solid var(--gold);
+  outline: 1px solid var(--gold);
+  outline-offset: -10px;
+  border-radius: 4px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+section:target {
+  display: block;
+}
+
+body:not(:has(section:target)) #home {
+  display: block;
+}
+
+h2 {
+  font-family: "Cinzel", serif;
+  font-size: 2em;
+  text-align: center;
+  color: var(--maroon);
+  margin: 0;
+}
+
+h3 {
+  font-family: "Cinzel", serif;
+  color: var(--maroon);
+  margin-bottom: 0;
+}
+
+.center {
+  text-align: center;
+}
+
+/* Ornament under each heading */
+.divider {
+  text-align: center;
+  color: var(--gold);
+  font-size: 1.6em;
+  margin: 5px 0 25px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  display: inline-block;
+  width: 90px;
+  height: 1px;
+  background-color: var(--gold);
+  vertical-align: middle;
+  margin: 0 12px;
+}
+
+.big-question {
+  font-size: 1.35em;
+  font-style: italic;
+  text-align: center;
+  color: var(--maroon);
+  padding: 10px 20px 20px;
+}
+
+/* ---------- Traditions ---------- */
+.tradition {
+  display: flex;
+  gap: 25px;
+  align-items: flex-start;
+  padding: 20px 0;
+  border-bottom: 1px dashed var(--gold);
+}
+
+.tradition:last-child {
+  border-bottom: none;
+}
+
+.medallion {
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  line-height: 80px;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 2.3em;
+  color: var(--light-gold);
+  background: radial-gradient(circle, var(--deep), var(--night));
+  border: 3px double var(--gold);
+}
+
+.medallion.jain {
+  font-size: 1.05em;
+}
+
+.text-name {
+  font-style: italic;
+  color: #8a6d3b;
+  margin: 0;
+}
+
+blockquote {
+  margin: 15px 0 0;
+  padding: 12px 20px;
+  font-style: italic;
+  background-color: rgba(214, 169, 72, 0.15);
+  border-left: 4px solid var(--gold);
+}
+
+blockquote span {
+  display: block;
+  font-style: normal;
+  font-size: 0.8em;
+  color: #8a6d3b;
+  margin-top: 5px;
+}
+
+blockquote span::before {
+  content: "\2014  ";
+}
+
+/* ---------- Modern warfare ---------- */
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.view {
+  flex: 1;
+  min-width: 200px;
+  text-align: center;
+  padding: 15px;
+  border: 1px solid var(--gold);
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+.view-symbol {
+  font-size: 1.6em;
+  color: var(--gold);
+  margin: 0;
+}
+
+.view h4 {
+  font-family: "Cinzel", serif;
+  color: var(--maroon);
+  margin: 5px 0;
+}
+
+.view p {
+  margin: 0;
+  font-size: 0.95em;
+}
+
+.placeholder {
+  text-align: center;
+  font-style: italic;
+  color: #a0522d;
+}
+
+/* ---------- Resolution ---------- */
+.paths {
+  list-style: none;
+  counter-reset: path;
+  padding: 0;
+}
+
+.paths li {
+  counter-increment: path;
+  position: relative;
+  padding: 12px 0 12px 60px;
+  margin-bottom: 10px;
+}
+
+.paths li::before {
+  content: counter(path, upper-roman);
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 42px;
+  height: 42px;
+  line-height: 42px;
+  text-align: center;
+  border-radius: 50%;
+  font-family: "Cinzel", serif;
+  color: var(--light-gold);
+  background-color: var(--maroon);
+  border: 2px solid var(--gold);
+}
+
+/* ---------- Sources ---------- */
+.source-list {
+  list-style: none;
+  padding: 0;
+}
+
+.source-list li {
+  padding: 8px 0 8px 28px;
+  position: relative;
+}
+
+.source-list li::before {
+  content: "\2726";
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+}
+
+.source-list span {
+  display: block;
+  font-size: 0.9em;
+  color: #6b5a45;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-size: 0.8em;
+  letter-spacing: 2px;
+  color: var(--gold);
+  padding: 25px;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  h1 { font-size: 2.2em; }
+  section { padding: 30px 22px; }
+  .tradition { flex-direction: column; align-items: center; text-align: center; }
+  .divider::before, .divider::after { width: 40px; }
+  nav a { margin: 4px 8px; }
+}
