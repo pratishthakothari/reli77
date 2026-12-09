@@ -338,6 +338,17 @@ h3 { margin: 0 0 .5rem; font-size: clamp(1.25rem, 2.2vw, 1.75rem); }
 .refs { scroll-snap-align: none; }
 .refs h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .sources { max-width: 56rem; padding-left: 1.2rem; font-size: .95rem; }
+.ref-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+.ref-groups h3 { display: flex; align-items: center; gap: .6rem; padding-top: .8rem; border-top: 3px solid var(--rust); }
+.ref-groups h3 .tag { margin: 0; }
+.tag.secondary { background: var(--night); }
+.ref-note { margin: 0 0 .5rem; font: .85rem/1.5 system-ui, sans-serif; opacity: .8; }
+@media (max-width: 52rem) { .ref-groups { grid-template-columns: 1fr; } }
 .sources li + li { margin-top: .5rem; }
 
 /* ---------- Small screens ---------- */
